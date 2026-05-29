@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* ── Material Symbols ── */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+/* ══════════════════════════════════════════════════
+   AURA AI — Terra Wellness Design System (Tailwind v4)
+   ══════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Color Palette ── */
+  --color-primary: #99462a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d97757;
+  --color-on-primary-container: #541400;
+  --color-primary-fixed: #ffdbd0;
+  --color-primary-fixed-dim: #ffb59e;
+  --color-on-primary-fixed: #390b00;
+  --color-on-primary-fixed-variant: #7a2f15;
+  --color-inverse-primary: #ffb59e;
+
+  --color-secondary: #655d54;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ede0d4;
+  --color-on-secondary-container: #6c6359;
+  --color-secondary-fixed: #ede0d4;
+  --color-secondary-fixed-dim: #d0c5b9;
+  --color-on-secondary-fixed: #201b13;
+  --color-on-secondary-fixed-variant: #4d463d;
+
+  --color-tertiary: #5f5e5b;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #93928f;
+  --color-on-tertiary-container: #2b2b29;
+  --color-tertiary-fixed: #e5e2de;
+  --color-tertiary-fixed-dim: #c8c6c2;
+  --color-on-tertiary-fixed: #1c1c19;
+  --color-on-tertiary-fixed-variant: #474744;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #fff8f5;
+  --color-surface-dim: #dfd9d5;
+  --color-surface-bright: #fff8f5;
+  --color-surface-container: #f4ece9;
+  --color-surface-container-low: #faf2ef;
+  --color-surface-container-high: #eee7e3;
+  --color-surface-container-highest: #e8e1de;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-variant: #e8e1de;
+  --color-surface-tint: #99462a;
+  --color-on-surface: #1e1b19;
+  --color-on-surface-variant: #55433d;
+  --color-inverse-surface: #33302e;
+  --color-inverse-on-surface: #f7efec;
+
+  --color-outline: #88726c;
+  --color-outline-variant: #dbc1b9;
+  --color-background: #fff8f5;
+  --color-on-background: #1e1b19;
+
+  /* ── Font Families ── */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* ── Font Sizes ── */
+  --font-size-display-lg: 48px;
+  --font-size-headline-lg: 32px;
+  --font-size-headline-lg-mobile: 28px;
+  --font-size-headline-md: 24px;
+  --font-size-body-lg: 18px;
+  --font-size-body-md: 16px;
+  --font-size-label-md: 14px;
+  --font-size-caption: 12px;
+
+  /* ── Line Heights ── */
+  --line-height-display-lg: 56px;
+  --line-height-headline-lg: 40px;
+  --line-height-headline-lg-mobile: 36px;
+  --line-height-headline-md: 32px;
+  --line-height-body-lg: 28px;
+  --line-height-body-md: 24px;
+  --line-height-label-md: 20px;
+  --line-height-caption: 16px;
+
+  /* ── Spacing ── */
+  --spacing-unit: 8px;
+  --spacing-gutter: 16px;
+  --spacing-container-margin-mobile: 20px;
+  --spacing-container-margin-desktop: 64px;
+  --spacing-section-gap: 48px;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* ══════════════════════════════════════════════════
+   Base & Reset
+   ══════════════════════════════════════════════════ */
+
+:root {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--color-primary-fixed);
+  color: var(--color-on-primary-fixed);
+}
+
+/* ══════════════════════════════════════════════════
+   Typography Utilities
+   ══════════════════════════════════════════════════ */
+
+.font-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-lg);
+  line-height: var(--line-height-display-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-headline-lg {
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-lg);
+  line-height: var(--line-height-headline-lg);
+  font-weight: 600;
+}
+
+.font-headline-lg-mobile {
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-lg-mobile);
+  line-height: var(--line-height-headline-lg-mobile);
+  font-weight: 600;
+}
+
+.font-headline-md {
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-md);
+  line-height: var(--line-height-headline-md);
+  font-weight: 600;
+}
+
+.font-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: 400;
+}
+
+.font-body-md {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: 400;
+}
+
+.font-label-md {
+  font-family: var(--font-body);
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.font-caption {
+  font-family: var(--font-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════════
+   Component Utilities
+   ══════════════════════════════════════════════════ */
+
+.organic-shadow {
+  box-shadow: 0 10px 30px rgba(122, 113, 103, 0.08);
+}
+
+.organic-shadow-lg {
+  box-shadow: 0 16px 48px rgba(122, 113, 103, 0.12);
+}
+
+.radial-progress {
+  transform: rotate(-90deg);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth card hover */
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Glass effect for AURA - warm-tinted */
+.aura-glass {
+  background: rgba(255, 248, 245, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA AI | The Human Element</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#55433d",
+                      "surface-container-high": "#eee7e3",
+                      "outline-variant": "#dbc1b9",
+                      "on-tertiary-container": "#2b2b29",
+                      "tertiary-container": "#93928f",
+                      "secondary": "#655d54",
+                      "secondary-container": "#ede0d4",
+                      "inverse-on-surface": "#f7efec",
+                      "surface-dim": "#dfd9d5",
+                      "secondary-fixed": "#ede0d4",
+                      "on-secondary-fixed": "#201b13",
+                      "surface-container-highest": "#e8e1de",
+                      "surface": "#fff8f5",
+                      "primary-fixed-dim": "#ffb59e",
+                      "primary-fixed": "#ffdbd0",
+                      "on-error": "#ffffff",
+                      "primary-container": "#d97757",
+                      "tertiary-fixed": "#e5e2de",
+                      "surface-container-low": "#faf2ef",
+                      "outline": "#88726c",
+                      "on-primary-fixed": "#390b00",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#1e1b19",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#d0c5b9",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#7a2f15",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#541400",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e8e1de",
+                      "surface-bright": "#fff8f5",
+                      "surface-tint": "#99462a",
+                      "on-secondary-fixed-variant": "#4d463d",
+                      "inverse-surface": "#33302e",
+                      "on-secondary-container": "#6c6359",
+                      "primary": "#99462a",
+                      "on-background": "#1e1b19",
+                      "surface-container": "#f4ece9",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#c8c6c2",
+                      "inverse-primary": "#ffb59e",
+                      "on-tertiary-fixed": "#1c1c19",
+                      "tertiary": "#5f5e5b",
+                      "on-tertiary-fixed-variant": "#474744",
+                      "background": "#fff8f5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.8rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-margin-mobile": "20px",
+                      "section-gap": "48px",
+                      "container-margin-desktop": "64px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Playfair Display"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "caption": ["Plus Jakarta Sans"],
+                      "display-lg": ["Playfair Display"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fff8f5;
+            color: #1e1b19;
+            -webkit-font-smoothing: antialiased;
+        }
+        .organic-shadow {
+            box-shadow: 0 10px 30px rgba(122, 113, 103, 0.08);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-16 py-4 bg-surface/80 backdrop-blur-md max-w-full mx-auto">
+<div class="font-headline-md text-headline-md tracking-widest text-primary">AURA AI</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Practice</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Nourish</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Mind</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Journal</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">Start Session</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center pt-20 px-6 md:px-16">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-5 z-10">
+<span class="font-label-md text-label-md text-primary tracking-widest uppercase mb-4 block">Wellness Refined</span>
+<h1 class="font-display-lg text-display-lg md:text-[64px] md:leading-[1.1] mb-6 text-on-surface">The Human Element.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                    AI that understands your body, not just your data. AURA AI creates a serene path to wellness through empathy and precision.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:shadow-lg transition-all">Begin Your Journey</button>
+<button class="border border-outline text-on-surface px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all">Our Philosophy</button>
+</div>
+</div>
+<div class="md:col-span-7 relative h-[500px] md:h-[700px] rounded-2xl overflow-hidden organic-shadow">
+<img alt="Wellness Practice" class="w-full h-full object-cover" data-alt="A serene, wide-angle photograph of a person in a minimal home yoga studio with light wood floors and large windows. Soft morning sunlight streams into the room, illuminating a person in a peaceful warrior yoga pose. The color palette is composed of soft creams, warm taupes, and earthy terracotta accents, creating a high-end editorial wellness atmosphere that feels calm and grounded." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7g0uGly3uJUyNa8LrTd_stlTE4tppjlOthxJ1TegD2j-GyrKZCyRTFz8TZiwfCIbnrw2qN2EqMoAoi-oWkIRLg29-et9J27mvYSHKdEJSfi_1bf4QhpcDJKbjke6N03ZRmP8WVelZrDQ2jV7J99kaNeKcDg2nQl4-GmQh5DTcos6IbO6Itx3sN4YK202kuZkUKFdOdqG-OFE9mOMKw3am39zco4Gwg6i1XSY3dKoC_cew2ZD7ZZIW5Igq0ibXI6SULVj6y3IIUKw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Philosophy Section -->
+<section class="py-24 px-6 md:px-16 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1 reveal">
+<div class="aspect-[4/5] bg-white rounded-2xl p-4 organic-shadow relative overflow-hidden">
+<img alt="Balance" class="w-full h-full object-cover rounded-xl" data-alt="A macro photograph of smooth river stones stacked in a balanced, zen-like sculpture. The lighting is diffused and natural, highlighting the tactile textures of the grey and charcoal stone against a warm cream background. The image evokes a sense of organic stability and minimalist sophistication, perfectly aligned with a premium wellness brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaQFpTm_kh8fIeBcj3dTV0f-jJEFDeKszSzbjIZqXC72GkEdLAMnOpXsx2WIaEv-ULiGvaJhCfW-hSAfmmcyBaTJbsT1rNC4YNpvA9Vf64f2Z4OzjIRatT1KQwDvSwSkLTxjn6Yh7XziDIN8xDPHw4Rk2vocVlfulDLGkLpHls6ryj2djNEFgVtt43gqMJ_hR8MRoqebQQWSMfB_gYb1vseClduELy05JgGg0e9CgWwx2qP6GXYrf1s30mXka_11eTkqm2FEZjFS8"/>
+<div class="absolute bottom-10 -right-8 bg-secondary-container p-6 rounded-xl organic-shadow max-w-[200px]">
+<p class="font-headline-md text-headline-md text-on-secondary-container">98%</p>
+<p class="font-caption text-caption text-on-secondary-container/80">User reported increase in mindful consistency.</p>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-6">Our Philosophy</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        We believe technology should disappear into the background of your life. AURA AI isn't here to bark commands; it's here to observe, learn, and gently guide your movement based on the unique biomechanics of your body.
+                    </p>
+<ul class="space-y-6">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-primary">vibration</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Tactile Intelligence</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Movement cues that feel like a gentle tap from a master instructor.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-primary">self_improvement</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Digital Sanctuary</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">A screen-free interface that prioritizes your presence in the moment.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Section (Pose Detection & Fueling) -->
+<section class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-4">Integrated Intelligence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Seamlessly bridging the gap between digital precision and human intuition.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Organic Intelligence -->
+<div class="md:col-span-8 bg-white p-8 md:p-12 rounded-2xl organic-shadow flex flex-col md:flex-row gap-8 items-center reveal">
+<div class="flex-1">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-[12px] mb-4 inline-block">POSE DETECTION</span>
+<h3 class="font-headline-md text-headline-md mb-4">Organic Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Our proprietary computer vision goes beyond simple tracking. It understands the nuances of your joint angles and muscle engagement, offering corrections that prevent injury and optimize results in real-time.
+                    </p>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:gap-3 transition-all">
+                        Explore Technology <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex-1 h-64 md:h-full w-full rounded-xl overflow-hidden">
+<img alt="Pose Detection" class="w-full h-full object-cover" data-alt="A clean, minimalist visualization of human movement tracking. A person in a sleek grey athletic set is captured in mid-motion during a workout. Overlaid on the figure are soft, glowing terracotta-colored points and lines representing an AI pose detection skeleton. The background is a bright, airy fitness studio with high-key lighting and a high-end boutique feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQdBaDAozfQhOZzrbTQIg_iFmhNgSOam8id_ShAy9lz0FTqGIiISrhMPv68usaoK-ENGJoOO1KE6I8GfrVuuy-lzt9RM_xGHl5aplDq6ANIuLTXU9AimO0rklB2FsSMvpn3RvQx8sVE_SBQsJVM9U5dgS11MNfBWvPdeVUzsSPRA-WtkTBkYqpbkRT1pTE2YA7Wxk842o29MfQ7rrV20SY467Jw4FpZ4H37oOSvhwmUzEonrixvzQ45RXEHUT0BRkB1II0P-UEjfs"/>
+</div>
+</div>
+<!-- Biometric Fueling -->
+<div class="md:col-span-4 bg-tertiary-fixed p-8 md:p-10 rounded-2xl organic-shadow flex flex-col reveal" style="transition-delay: 100ms;">
+<span class="bg-white/50 text-on-tertiary-fixed px-3 py-1 rounded-full font-label-md text-[12px] mb-4 self-start">NUTRITION</span>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-tertiary-fixed">Biometric Fueling</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant mb-8">
+                    Your metabolism is as unique as your fingerprint. We sync with your biometrics to suggest meal timing and macros that align with your actual energy expenditure.
+                </p>
+<div class="mt-auto pt-8 border-t border-tertiary-container/30">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-md text-label-md">Recovery Score</span>
+<span class="font-label-md text-label-md text-primary">High</span>
+</div>
+<div class="h-2 w-full bg-white/30 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Mini CTA / Feature -->
+<div class="md:col-span-4 bg-surface-container-highest p-8 rounded-2xl organic-shadow reveal" style="transition-delay: 200ms;">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-6 organic-shadow">
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Vitals Sync</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Continuous monitoring that adapts your training plan to your daily stress levels.</p>
+</div>
+<!-- Visual Content -->
+<div class="md:col-span-8 h-64 md:h-80 rounded-2xl overflow-hidden organic-shadow reveal" style="transition-delay: 300ms;">
+<img alt="Nutrition Essentials" class="w-full h-full object-cover" data-alt="A collection of healthy, organic ingredients like sliced avocados, vibrant greens, and rustic grains arranged in an editorial, top-down style on a light linen surface. The lighting is soft and natural, emphasizing the freshness and premium quality of the food. The colors are muted and sophisticated, with pops of green and terracotta-like tones from clay bowls." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTvAqKk2PL7Tz2NaODFhiDF-xo-dOgxpRl5FhqFjwa19v_EJkYDtib7hHM1Xkr3Vq9Wt2h5sOevZcxyR1JzUFhutNVbIDWueg8T94z46Zm5T1qoU-R_4oG-lSgtGv_p18_V8aMpJVIos_ala-Dm8MHndqJvwxDotX7GdAUjaP-hWJhVDC_n4uxEAtgyJ9qVNPyjbsJf7WxTyYonkdrbDjxGXoZKTkTRIfRwD7UzHSR1SmyEgz469hWT3pyaLig8orpjPX5cBDOCnM"/>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container mt-24 border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 md:px-16 py-16">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+<div>
+<div class="font-headline-md text-headline-md text-on-surface mb-4">AURA AI</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">The digital companion for the mindful athlete. Built for humans, powered by intelligence.</p>
+</div>
+<div class="flex flex-wrap gap-8 md:gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-md text-label-md uppercase text-primary">Explore</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Philosophy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Practice</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Nourish</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-md text-label-md uppercase text-primary">Company</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-caption text-caption text-on-surface-variant">© 2024 AURA AI. The Human Element.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Subtle parallax or interaction for the hero image
+        document.addEventListener('mousemove', (e) => {
+            const heroImg = document.querySelector('section img');
+            if (heroImg) {
+                const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+                const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+                heroImg.style.transform = `scale(1.05) translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+    </script>
+</body></html>

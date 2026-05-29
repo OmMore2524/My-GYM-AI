@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Nourishment Plan | AURA AI</title>
+<!-- Google Fonts: Serif for headlines, Sans for body -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#55433d",
+                    "surface-container-high": "#eee7e3",
+                    "outline-variant": "#dbc1b9",
+                    "on-tertiary-container": "#2b2b29",
+                    "tertiary-container": "#93928f",
+                    "secondary": "#655d54",
+                    "secondary-container": "#ede0d4",
+                    "inverse-on-surface": "#f7efec",
+                    "surface-dim": "#dfd9d5",
+                    "secondary-fixed": "#ede0d4",
+                    "on-secondary-fixed": "#201b13",
+                    "surface-container-highest": "#e8e1de",
+                    "surface": "#fff8f5",
+                    "primary-fixed-dim": "#ffb59e",
+                    "primary-fixed": "#ffdbd0",
+                    "on-error": "#ffffff",
+                    "primary-container": "#d97757",
+                    "tertiary-fixed": "#e5e2de",
+                    "surface-container-low": "#faf2ef",
+                    "outline": "#88726c",
+                    "on-primary-fixed": "#390b00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1e1b19",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#d0c5b9",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#7a2f15",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#541400",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e8e1de",
+                    "surface-bright": "#fff8f5",
+                    "surface-tint": "#99462a",
+                    "on-secondary-fixed-variant": "#4d463d",
+                    "inverse-surface": "#33302e",
+                    "on-secondary-container": "#6c6359",
+                    "primary": "#99462a",
+                    "on-background": "#1e1b19",
+                    "surface-container": "#f4ece9",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "inverse-primary": "#ffb59e",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "tertiary": "#5f5e5b",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "background": "#fff8f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-margin-mobile": "20px",
+                    "section-gap": "48px",
+                    "container-margin-desktop": "64px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "display-lg": ["Playfair Display"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #fff8f5; /* Explicit parchment/light mode start */
+            color: #1e1b19;
+            scroll-behavior: smooth;
+        }
+        .organic-shadow {
+            box-shadow: 0 10px 30px rgba(122, 113, 103, 0.08);
+        }
+        .radial-progress {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md flex justify-between items-center px-container-margin-desktop py-4 max-w-7xl mx-auto left-1/2 -translate-x-1/2">
+<div class="font-headline-md text-headline-md tracking-widest text-primary dark:text-primary-fixed-dim">AURA AI</div>
+<div class="hidden md:flex items-center space-y-0 space-x-8">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Practice</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Nourish</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Mind</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">notifications</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md active:opacity-80 active:scale-95 transition-all">
+                Start Session
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-24 max-w-7xl mx-auto px-container-margin-desktop">
+<!-- Header Section -->
+<header class="mb-section-gap text-center md:text-left">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">The Nourishment Plan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated protocol designed to align your physiology with the natural rhythms of the day. Intentional, whole, and restorative.</p>
+</header>
+<!-- Bento Layout for Insights -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-section-gap">
+<!-- Daily Macros Card -->
+<div class="md:col-span-8 bg-white rounded-xl organic-shadow p-8 flex flex-col justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md mb-6">Metabolic Pulse</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<!-- Protein -->
+<div class="flex flex-col items-center">
+<div class="relative w-24 h-24 mb-3">
+<svg class="w-full h-full radial-progress">
+<circle cx="48" cy="48" fill="none" r="40" stroke="#ede0d4" stroke-width="8"></circle>
+<circle cx="48" cy="48" fill="none" r="40" stroke="#99462a" stroke-dasharray="251.2" stroke-dashoffset="75.3" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-md text-label-md text-on-surface">70%</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Protein</span>
+</div>
+<!-- Carbs -->
+<div class="flex flex-col items-center">
+<div class="relative w-24 h-24 mb-3">
+<svg class="w-full h-full radial-progress">
+<circle cx="48" cy="48" fill="none" r="40" stroke="#ede0d4" stroke-width="8"></circle>
+<circle cx="48" cy="48" fill="none" r="40" stroke="#c8c6c2" stroke-dasharray="251.2" stroke-dashoffset="125.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-md text-label-md text-on-surface">50%</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Carbs</span>
+</div>
+<!-- Fats -->
+<div class="flex flex-col items-center">
+<div class="relative w-24 h-24 mb-3">
+<svg class="w-full h-full radial-progress">
+<circle cx="48" cy="48" fill="none" r="40" stroke="#ede0d4" stroke-width="8"></circle>
+<circle cx="48" cy="48" fill="none" r="40" stroke="#88726c" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-md text-label-md text-on-surface">25%</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Fats</span>
+</div>
+<!-- Calories -->
+<div class="flex flex-col items-center">
+<div class="relative w-24 h-24 mb-3">
+<svg class="w-full h-full radial-progress">
+<circle cx="48" cy="48" fill="none" r="40" stroke="#ede0d4" stroke-width="8"></circle>
+<circle cx="48" cy="48" fill="none" r="40" stroke="#99462a" stroke-dasharray="251.2" stroke-dashoffset="45" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-md text-label-md text-on-surface">1.8k</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Kcal</span>
+</div>
+</div>
+</div>
+<div class="mt-12 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Optimized for your morning training session.</span>
+</div>
+</div>
+<!-- Hydration Ritual Card -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl organic-shadow p-8 flex flex-col items-center text-center">
+<h2 class="font-headline-md text-headline-md mb-4">Hydration Ritual</h2>
+<div class="relative w-full aspect-square max-w-[160px] flex items-center justify-center mb-6">
+<!-- Minimal Water Visual -->
+<div class="w-full h-full border-2 border-outline-variant rounded-full p-4 flex items-end overflow-hidden">
+<div class="w-full bg-primary/20 rounded-b-full transition-all duration-700" style="height: 65%;"></div>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-primary">1.6</span>
+<span class="font-label-md text-label-md text-on-surface-variant">LITERS</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-6">Target: 2.5L / 8 Glasses</p>
+<button class="w-full py-3 border border-outline rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="updateWater()">
+                    Log 250ml Glass
+                </button>
+</div>
+</div>
+<!-- Meal Recommendations (The Focus) -->
+<section class="mb-section-gap">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Daily Sustenance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">High-fidelity fuel for your cellular health.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Anti-Inflammatory</span>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md">High Protein</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Breakfast Card -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-4 h-64 relative bg-surface-container-high">
+<img alt="Breakfast bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality, professional food photography shot of a ceramic bowl containing creamy overnight oats topped with fresh raspberries, blueberries, and a drizzle of honey. The setting is a bright, minimalist kitchen with soft morning sunlight creating long, gentle shadows on a linen tablecloth. The color palette is composed of warm nudes, soft creams, and the vibrant natural reds of the berries, evoking a sense of calm and health." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBugxsG07qh3sjC5K2r58EvG3nI9Ox7Og64uw5tlTFpHQXYFWLzZG3U8FaMU8x-XjA4qGytaVjf0enGS5jMnODUUvQeN270j-RcZV3C6mGvZhYiBpzzK0dFAG2nrS-wjsRCbxChCSkJEa1Mw8x_hogbU5F_ZR6DQRbS2CBoSU57R7JNjkUvLWe7Kt0U7AUCZ8JqW_kOr3_XPOqKDe3Q30Zcmmg_91xDHRr1qf6SptVynvmIpyTFD8y5Wsn5h_Trm4e789kxTyITA7Y"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-md text-label-md text-on-surface">07:30 AM</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md">Berry &amp; Hemp Grain Bowl</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Ancient grains, local honey, activated seeds.</p>
+</div>
+<span class="material-symbols-outlined text-outline">arrow_outward</span>
+</div>
+<div class="mt-4 flex gap-4 text-on-surface-variant/60 font-caption text-caption">
+<span>420 Kcal</span>
+<span>•</span>
+<span>18g Protein</span>
+</div>
+</div>
+<!-- Lunch Card -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-4 h-64 relative bg-surface-container-high">
+<img alt="Salmon Salad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gourmet, editorial style photograph of a seared wild-caught salmon fillet resting on a bed of vibrant green asparagus and heritage microgreens. The salmon is perfectly golden-brown, served on a handmade, textured clay plate. The lighting is soft and diffused, highlighting the organic textures of the food and the subtle nude tones of the stone surface underneath. The atmosphere is sophisticated and highlights fresh, whole-food nutrition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8hLuUUAZdMazlxF2EgD6yJh5fsl5v0SEZOtX2TELQkD2z_x7eIvcGhMiIk6d13FBkLoFBPUI2lQfmGt3pp4RAagyWPUiNV47QHqtftzh2D4FyXQUJ0M1uqt55-_Hi7wNq4ZjVwT5Bd-pl8CnI7Ktw620WEjcRNU-yYAiKMQbiOyD9kHFe8bhQif6WttVZ4XJcUtFC7siDK0IEpRlEUVafKjPiEotZ97-qbM1DuZYfmBFrO4vIhOyvHKeyC1jwE986o9HNworZgto"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-md text-label-md text-on-surface">01:00 PM</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md">Wild Salmon &amp; Greens</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pan-seared fillet, lemon-tahini, spring greens.</p>
+</div>
+<span class="material-symbols-outlined text-outline">arrow_outward</span>
+</div>
+<div class="mt-4 flex gap-4 text-on-surface-variant/60 font-caption text-caption">
+<span>650 Kcal</span>
+<span>•</span>
+<span>42g Protein</span>
+</div>
+</div>
+<!-- Dinner Card -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden rounded-xl mb-4 h-64 relative bg-surface-container-high">
+<img alt="Roast Veg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist, realistic food photography of roasted root vegetables including sweet potato, golden beets, and parsnips, arranged artistically on a light cream ceramic platter. The vegetables are seasoned with fresh rosemary sprigs and a dusting of sea salt. The background is a clean, bright parchment color, and the overall mood is earthy, warm, and comforting. The lighting is high-key with soft transitions, emphasizing a healthy, organic lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9KOykW57oJCAMKsSTcJp7Fxi7IhXzxKwcsv1Fhrwa87SnKDV1pzDhER0HW_uKicqZMX1IhdAByb3XPWYifmC0MzTzEwDksn5Dk0PJhJJxWr1ImOyaoawaA0uKlBku2wxptS820K7uHE3bIeBa8kRzjMwKgU-8bKwqbNb7rmIbDdxu2usdyUtFDGRXYUh2D9-ry2fuep5XhPKmBcYjS16Iu1Fjqr2bArGX-f2X-rQNMj9stkDUym-GY3rp37JEnUaRwYE6puvqu38"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-md text-label-md text-on-surface">07:00 PM</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md">Heirloom Harvest Plate</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Roasted root vegetables, pumpkin seeds, miso.</p>
+</div>
+<span class="material-symbols-outlined text-outline">arrow_outward</span>
+</div>
+<div class="mt-4 flex gap-4 text-on-surface-variant/60 font-caption text-caption">
+<span>380 Kcal</span>
+<span>•</span>
+<span>12g Protein</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Supplement Protocol (Minimal List) -->
+<section class="max-w-3xl">
+<h2 class="font-headline-md text-headline-md mb-6">Micronutrient Protocol</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-6 bg-white rounded-lg border-b border-surface-container-high">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pill</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold">Omega-3 Algal Oil</h4>
+<p class="font-caption text-caption text-on-surface-variant">Daily • Post-Breakfast</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-6 bg-white rounded-lg border-b border-surface-container-high">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">science</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-bold">Magnesium Glycinate</h4>
+<p class="font-caption text-caption text-on-surface-variant">400mg • Before Rest</p>
+</div>
+</div>
+<button class="text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden xl:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim p-6 space-y-4 shadow-[0_10px_30px_rgba(122,113,103,0.08)] z-40">
+<div class="mb-8">
+<h3 class="font-headline-md text-headline-md text-primary">AURA</h3>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-label-md text-label-md">Biometrics</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-md text-label-md">Workouts</span>
+</a>
+<a class="flex items-center gap-3 p-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Nutrition</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+</div>
+<div class="pt-6 border-t border-outline-variant">
+<button class="w-full bg-inverse-surface text-inverse-on-surface py-3 rounded-lg font-label-md text-label-md">Upgrade to Pro</button>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="w-full mt-section-gap border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-container-margin-desktop max-w-7xl mx-auto gap-8">
+<div class="font-headline-md text-headline-md text-on-surface">AURA AI</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Philosophy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Careers</a>
+</div>
+<div class="font-caption text-caption text-on-surface-variant">
+                © 2024 AURA AI. The Human Element.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interactions
+        function updateWater() {
+            // Logic for a simple visual feedback
+            const btn = event.target;
+            btn.innerHTML = 'Logged +250ml';
+            btn.classList.add('bg-primary', 'text-on-primary');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Log 250ml Glass';
+                btn.classList.remove('bg-primary', 'text-on-primary');
+            }, 1000);
+        }
+
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .organic-shadow').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

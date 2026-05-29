@@ -1,0 +1,8 @@
+flask
+flask-cors
+opencv-python
+mediapipe
+flask-sqlalchemy
+pyjwt
+python-dotenv
+numpy
